@@ -1,0 +1,106 @@
+.search {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: .5rem;
+    position: relative;
+    max-width: 550px;
+
+    &__control {
+        position: relative;
+
+        &:focus-within {
+            border-color: #aaa;
+            box-shadow: 0 4px 6px var(--shadow);
+        }
+    }
+
+    &__input{
+        width: 100%;
+        min-height: 44px;
+        padding: 0 1rem;
+        border: 1px solid rgb(191, 191, 191);
+        outline: none;
+        border-radius: 6px;
+        box-sizing: border-box;
+
+        &::-webkit-search-cancel-button {
+            -webkit-appearance: none;
+            appearance: none;
+        }
+    }
+
+    &__icon {
+        position: absolute;
+        right: 0%;
+        top: 50%;
+        transform: translateY(-50%);
+        border: 0;
+        background: transparent;
+        justify-content: center;
+
+        svg{
+            width: 90%;
+            height: 90%;
+
+            @media (min-width: 768px) {
+                width: 100%;
+                height: 100%;
+            }
+        }
+    }
+
+    &__submit{
+        min-height: 44px;
+        padding-inline: .75rem;
+        background-color: transparent;
+    }
+
+    &__suggestions{
+        position: absolute;
+        top: 85%;
+        left: 0;
+        right: 0;
+        z-index: 10;
+        background: var(--card);
+        border: 2px solid var(--border);
+        padding: .25rem;
+        border-radius: .5rem;
+        max-height: 40vh;
+        overflow: auto;
+        -webkit-overflow-scrolling: touch;
+        box-shadow: 
+            0 4px 8px rgba(0, 0, 0, 0.12),
+            0 8px 16px rgba(0, 0, 0, 0.16),
+            0 12px 24px rgba(0, 0, 0, 0.20);
+        animation: fadeIn 0.15s ease-in-out;
+
+        &__option{
+            list-style: none;
+            
+            button{
+                width: 100%;
+                text-align: left;
+                background: transparent;
+                border: 0;
+                padding: .5rem;
+                color: var(--fg);
+                cursor: pointer;
+                font-size: 0.875rem;
+
+                @media (min-width: 768px) {
+                    font-size: 1rem;
+                }
+            }
+        }
+    }
+}
+
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-4px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+:root[data-theme='dark'] .search__suggestions {
+    box-shadow: 0 4px 12px rgb(156 156 156);
+}

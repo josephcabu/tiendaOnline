@@ -1,0 +1,8 @@
+.price{
+    font-weight: bold;
+    font-size: 0.875rem;
+
+    @media (min-width: 640px) {
+        font-size: 1rem;
+    }
+}

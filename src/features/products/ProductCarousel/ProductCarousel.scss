@@ -1,0 +1,50 @@
+.product-carousel{
+    &__viewport{
+        img{
+            width: 100%;
+            max-width: 100%;
+            height: auto;
+            border-radius: .5rem;
+            display: block;
+            object-fit: contain;
+        }
+    }
+
+    &__controls{
+        display: flex;
+        gap: .75rem;
+        align-items: center;
+        justify-content: center;
+        margin-block: .5rem;
+    }
+
+    &__thumbs{
+        display: flex;
+        gap: .5rem;
+        overflow-x: auto;
+        overflow-y: hidden;
+        max-width: 100%;
+        box-sizing: border-box;
+        padding: .5rem;     
+        margin: 0;
+        list-style: none;
+        -webkit-overflow-scrolling: touch;
+
+        &__thumb{
+            flex: 0 0 auto;
+            img{
+                display: block;
+                width: 64px;
+                height: 48px;
+                object-fit: cover;
+                border-radius: .25rem;
+
+                @media (min-width: 768px){
+                    width: 80px;
+                    height: 60px;
+                }
+            }
+        }
+    }
+}
+

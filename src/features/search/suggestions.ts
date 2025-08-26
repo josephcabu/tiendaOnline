@@ -1,0 +1,1 @@
+export const SUGGESTIONS = ["Silla", "Escalera", "Banco"];
